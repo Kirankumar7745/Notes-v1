@@ -1,0 +1,75 @@
+﻿@using Notes.Domain.ViewModels
+@model List<NotesUIModel>
+@{
+    ViewData["Title"] = "Notes Listing Page";
+}
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<div class="container py-4">
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h2 class="mb-3">Create a New Note</h2>
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div class="mb-3">
+                            <input type="text" name="Title" class="form-control" placeholder="Title" required maxlength="100" />
+                        </div>
+                        <div class="mb-3">
+                            <textarea name="Content" class="form-control" placeholder="Content" required rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-plus-lg"></i> Add Note
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 d-flex align-items-end justify-content-end">
+            <a asp-action="StickyNotes" class="btn btn-warning">
+                <i class="bi bi-stickies"></i> View as Sticky Notes
+            </a>
+        </div>
+    </div>
+
+    <h2 class="mb-3">Notes</h2>
+    <div class="row">
+        @foreach (var note in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <form asp-action="Edit" method="post">
+                            <input type="hidden" name="id" value="@note.Id" />
+                            <div class="mb-2">
+                                <input type="text" name="title" value="@note.Title" class="form-control" maxlength="100" required />
+                            </div>
+                            <div class="mb-2">
+                                <textarea name="content" class="form-control" required rows="2">@note.Content</textarea>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    <i class="bi bi-save"></i> Save
+                                </button>
+                                <form asp-action="Delete" method="post" class="d-inline">
+                                    <input type="hidden" name="id" value="@note.Id" />
+                                    <button type="submit" class="btn btn-danger btn-sm">
+                                        <i class="bi bi-trash"></i> Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-footer text-muted small">
+                        Created: @note.CreatedAt.ToLocalTime()
+                        @if(note.UpdatedAt != null)
+                        {
+                            <span>| Updated: @note.UpdatedAt.Value.ToLocalTime()</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
